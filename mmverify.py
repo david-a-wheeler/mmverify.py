@@ -598,14 +598,9 @@ class MM:
                         proof_int))
             else:  # label_end <= proof_int < label_end + n_saved_stmts
                 # proof_int denotes an earlier proof step marked with a 'Z'
-                # A proof step that has already been proved can be treated as
-                # a dv-free and hypothesis-free axiom.
                 stmt = saved_stmts[proof_int - label_end]
                 vprint(15, 'Reusing step', stmt)
-                self.treat_step(
-                    ('$a',
-                     (set(), [], [], stmt)),
-                    stack)
+                stack.append(stmt)
         return stack
 
     def verify(
